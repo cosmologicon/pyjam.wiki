@@ -58,3 +58,13 @@ There's no way to test whether a given sound is still playing from the `Sound` o
     while channel.get_busy():
         pass
     # sound is done playing
+
+## Packaging
+
+### py2exe for Windows packaging
+
+This is what I've used to package pygame games. It's a huge pain. If I can find my notes I'll put them here.
+
+### Other things I haven't tried
+
+* https://github.com/bendmorris/static-python
