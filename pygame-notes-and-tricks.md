@@ -1,3 +1,19 @@
+# pygame notes and tricks
+
+Notes about when the pygame API doesn't work quite how I expect it, or there are cross-platform compatibility issues.
+
+## pygame.Surface
+
+### convert
+
+Always call `convert` or `convert_alpha` on a Surface after creating it.
+
+### centering a blit
+
+Simplest way to blit an image `img` to a surface `surf` so that it's centered at a point `(px, py)`:
+
+    surf.blit(img, img.get_rect(center = (px, py)))
+
 ## pygame.image
 
 ### PNGs and color values
@@ -27,3 +43,18 @@ On some platforms, audio played through `pygame.mixer` is delayed. Setting the `
 Despite the documentation saying there are several keyword-argument variations for loading sounds, the only one that works consistently for me is to pass a filename as a positional argument:
 
     pygame.mixer.Sound(filename)
+
+If you want to use the `buffer` type for procedural sounds, use `pygame.sndarray` instead:
+
+    # Sine wave (assuming 16-bit stereo setup)
+    samples = [32768 + 32000 * math.sin(0.1 * j) for j in range(5000)]
+    sound = pygame.sndarray.make_sound(numpy.int16(numpy.array(zip(samples, samples))))
+
+### Waiting for sound completion
+
+There's no way to test whether a given sound is still playing from the `Sound` object itself. Either use the clock and calculate based on the length of the sample, or pay attention to which channel it gets played on:
+
+    channel = sound.play()
+    while channel.get_busy():
+        pass
+    # sound is done playing
