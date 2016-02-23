@@ -26,6 +26,18 @@ On some platforms (Macs in particular), PNGs use the system settings to perform 
 
 Previous versions of pixels_alpha had a bug with respect to byte ordering (big vs little endian). Not sure if it's still an issue, but there's a fix in [greg_pw10](https://pyweek.org/e/greg_pw10/) under the filename `fixes.py`.
 
+### type conversion
+
+Latest versions of numpy don't allow you to implicitly assign to int arrays with float values, so this will fail:
+
+    pygame.surfarray.pixels_alpha(surf)[:,:] *= 0.5
+
+Instead you have to do it like this:
+
+    arr = pygame.surfarray.pixels_alpha(surf)
+    arr[:,:] = (arr[:,:] * 0.5).astype(arr.dtype)
+    del arr
+
 ## pygame.mixer
 
 ### `pygame.mixer.pre_init` keyword arguments
