@@ -75,8 +75,9 @@ There's no way to test whether a given sound is still playing from the `Sound` o
 
 ### py2exe for Windows packaging
 
-This is what I've used to package pygame games. It's a huge pain. If I can find my notes I'll put them here.
+This is what I've used to package pygame games. It's a huge pain, and I can't get it to work anymore. If I can find my notes I'll put them here.
 
 ### Other things I haven't tried
 
 * https://github.com/bendmorris/static-python
+* [Docker](https://www.fullstackpython.com/docker.html)
