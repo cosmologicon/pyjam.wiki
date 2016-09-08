@@ -71,6 +71,12 @@ There's no way to test whether a given sound is still playing from the `Sound` o
         pass
     # sound is done playing
 
+## pygame.font
+
+### Use os.path.join for specifying font names
+
+Usually front slashes work on Windows, but I had trouble with front slashes being used in a call to `pygame.font.Font`. Changing to `os.path.join` fixed it.
+
 ## Packaging
 
 ### py2exe for Windows packaging
