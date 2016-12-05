@@ -22,6 +22,18 @@ On some platforms (Macs in particular), PNGs use the system settings to perform 
 
 ## pygame.surfarray
 
+### Alpha channel for `pygame.surfarray`
+
+Make sure that any Surfaces you pass to `pygame.surfarray` methods have an alpha channel. It tends to fail on Mac if the alpha channel is not present:
+
+    >>> import pygame
+    >>> screeen = pygame.display.set_mode((100, 100))
+    >>> pygame.surfarray.pixels3d(screen.convert())
+      ...
+    ValueError: unsupport colormasks for 3D reference array
+
+Changing from `screen.convert` to `screen.convert_alpha` fixes the issue in this case.
+
 ### pixels_alpha byte ordering bug
 
 Previous versions of pixels_alpha had a bug with respect to byte ordering (big vs little endian). Not sure if it's still an issue, but there's a fix in [greg_pw10](https://pyweek.org/e/greg_pw10/) under the filename `fixes.py`.
