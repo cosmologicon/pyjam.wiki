@@ -58,6 +58,19 @@ Instead you have to do it like this:
 
     pygame.mixer.pre_init(frequency=22050, size=-16, channels=2, buffer=4096)
 
+### `pygame.mixer.music.play` keyword arguments
+
+Keyword arguments were not accepted before version 1.9.2:
+
+    >>> pygame.version.ver
+    '1.9.1release'
+    >>> pygame.mixer.music.play(loops=-1)
+    Traceback (most recent call last):
+      File "<stdin>", line 1, in <module>
+    TypeError: play() takes no keyword arguments
+
+Say `pygame.mixer.music.play(-1)` instead.
+
 ### Delayed audio
 
 On some platforms, audio played through `pygame.mixer` is delayed. Setting the `buffer` argument to 0 fixes it. This runs the risk of poor audio buffering, but it hasn't been a problem for me.
