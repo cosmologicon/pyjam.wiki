@@ -1,0 +1,1 @@
+Don't use Q for instant quit. If it brings up a menu that's fine, but if your game has instant quit, just limit it to ESC.
