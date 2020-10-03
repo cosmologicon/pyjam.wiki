@@ -73,7 +73,7 @@ Say `pygame.mixer.music.play(-1)` instead.
 
 ### Delayed audio
 
-On some platforms, audio played through `pygame.mixer` is delayed. Setting the `buffer` argument to 0 fixes it. This runs the risk of poor audio buffering, but it hasn't been a problem for me.
+On some platforms, audio played through `pygame.mixer` is delayed. The `buffer` argument defaults to 4096 samples. Setting it to a small number of samples (like 1) fixes it. This supposedly runs the risk of poor audio buffering, but it hasn't been a problem for me. Don't set it to 0, since that seems to give you the same behavior as the default.
 
 ### Loading sounds
 
