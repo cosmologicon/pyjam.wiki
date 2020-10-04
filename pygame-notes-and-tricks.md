@@ -102,6 +102,10 @@ There's no way to test whether a given sound is still playing from the `Sound` o
 
 Usually front slashes work on Windows, but I had trouble with front slashes being used in a call to `pygame.font.Font`. Changing to `os.path.join` fixed it.
 
+By the way, here's a command in case somebody uses double backslashes (`\\`) for directory separators:
+
+    find . -name "*.py" | xargs sed "s|\\\\\\\\|/|" --in-place
+
 ## Packaging
 
 ### py2exe for Windows packaging
