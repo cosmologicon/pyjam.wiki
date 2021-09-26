@@ -2,6 +2,10 @@
 
 Notes about when the pygame API doesn't work quite how I expect it, or there are cross-platform compatibility issues.
 
+## pygame.Rect
+
+Non-integer rects are not supported, although they don't crash as of pygame 2.0. It seems like the behavior differs between pygame 1.9 and 2.0. Check all uses of `pygame.Rect` to make sure you're only using integers.
+
 ## pygame.Surface
 
 ### convert
