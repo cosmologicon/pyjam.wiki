@@ -108,7 +108,7 @@ Usually front slashes work on Windows, but I had trouble with front slashes bein
 
 By the way, here's a command in case somebody uses double backslashes (`\\`) for directory separators:
 
-    find . -name "*.py" | xargs sed "s|\\\\\\\\|/|" --in-place
+    find . -name "*.py*" | xargs sed "s|\\\\\\\\|/|g" --in-place
 
 ## Packaging
 
